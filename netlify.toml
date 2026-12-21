@@ -1,0 +1,18 @@
+# Netlify settings for The Pakistan Naama.
+# Connected to GitHub: Netlify runs "npm run build" and publishes the dist folder, plus the Ask Naama function.
+# Drag-and-drop instead: upload the ready-made dist folder (see README). Ask Naama then runs in offline mode.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

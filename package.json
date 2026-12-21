@@ -1,0 +1,27 @@
+{
+  "name": "the-pakistan-naama",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Pakistan Naama website (POL 268 Group 1, LUMS): Issue 01, Issue 02, the Sports page and Ask Naama. Built with React, Vite and Node.js.",
+  "scripts": {
+    "dev": "vite",
+    "check": "node scripts/check-content.mjs",
+    "build": "node scripts/check-content.mjs && vite build",
+    "preview": "vite preview",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.9.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.7.0",
+    "vite": "6.4.6"
+  }
+}
