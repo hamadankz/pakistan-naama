@@ -599,9 +599,9 @@ const ISSUE_03 = {
   },
 
   team: {
-    "Editor-in-Chief": ["Fatima"],
-    "Deputy Editor": ["Kashaf"],
-    "Sub-Editors": ["Amna Billoo", "Insiya Bakali", "Hussain"],
+    "Editor-in-Chief": ["Fatima Akbar Khan"],
+    "Deputy Editor": ["Kashaf Shahid"],
+    "Sub-Editors": ["Amna Billoo", "Insiya Bakali", "Hussain Mehdi"],
     Writers: ["Fatima Zahid", "Natalia Anwar Malik", "Amna Billoo", "Mashal Irfan", "Subhan Ali", "Alesha Mushtaq"],
     Reporters: ["Alizay Khanzada", "Minahil Khan", "Ashiq", "Fatima Javed"],
     "Social Media": ["Yumna Junaid", "Khadija Sajid", "Zainab Tiwana"],

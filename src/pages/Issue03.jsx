@@ -354,6 +354,7 @@ export default function Issue03() {
         <section className="block wrap" id="team" style={{ borderBottom: 0 }}>
           <div className="w3-head"><span className="w3-num">09</span><h2>The Team</h2><p>The people behind the paper, and who did what in this issue.</p></div>
           <Team team={C.team} photos lead={["Editor-in-Chief", "Deputy Editor"]} />
+          <p style={{ margin: "26px 0 6px" }}><Link className="w3-btn" to="/team">Meet the whole team, with photos →</Link></p>
           <div className="credits w3-credits">
             {Object.entries(C.credits).map(([role, names]) => (
               <div key={role}><h3>Issue 03 {role}</h3><ul>{names.map(n => <li key={n}>{n}</li>)}</ul></div>

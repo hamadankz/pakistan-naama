@@ -4,7 +4,8 @@ import { ISSUE_01 as I1, ISSUE_02 as I2, ISSUE_03 as I3 } from "../lib/articles.
 import { imageUrl } from "../lib/images.js";
 import { today } from "../lib/text.js";
 import { usePage, useTheme } from "../lib/theme.js";
-import { Footer } from "../components/common.jsx";
+import { Footer, teamPhotoPath } from "../components/common.jsx";
+import { TEAM } from "../content/team.js";
 import { Leaves } from "../components/Leaves.jsx";
 import { Archive } from "../components/Archive.jsx";
 import { openAskNaama } from "../components/FtHeader.jsx";
@@ -16,6 +17,7 @@ export default function Home() {
   const theme = useTheme();
   const lead2 = I2.mainStory || I2.cover;
   const night = I2.photoFeature.photos.find(p => /y-25/.test(p.src));
+  const faces = TEAM.flatMap(d => d.people).map(p => imageUrl(teamPhotoPath(p.name))).filter(Boolean).slice(0, 7);
 
   const issue2 = [
     [I2.sports.lead && "Home Fixtures 2026: LSE named best delegation", "Sports"],
@@ -117,6 +119,10 @@ export default function Home() {
           <button className="home-card" onClick={openAskNaama}>
             <span className="label">Reader guide</span><b>✦ Ask Naama</b><span>Ask about any story, writer, result or song in any issue.</span>
           </button>
+          <Link className="home-card team-card" to="/team">
+            <span className="label">The people</span><b>Meet the team</b><span>The writers, reporters, editors, photographers and web team behind all three issues.</span>
+            <span className="faces" aria-hidden="true">{faces.map(u => <img key={u} src={u} alt="" loading="lazy" />)}</span>
+          </Link>
           <div className="home-card">
             <span className="label">Follow us</span><b>@the.pakistan.naama</b>
             <span className="home-social">{SOCIAL.map(s => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}</span>
