@@ -92,6 +92,7 @@ export const ARTICLES_03 = [
   HEADLINES_03,
   ISSUE_03.karachi,
   ISSUE_03.review,
+  ISSUE_03.screen,
 ].filter(a => a && a.id && Array.isArray(a.body) && a.body.length);
 
 // One list for searching across the whole site (Ask Naama's offline mode).

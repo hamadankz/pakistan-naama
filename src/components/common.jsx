@@ -57,26 +57,36 @@ export function Ticker({ items }) {
 // e.g. "Amna Billoo" -> team/amna-billoo.jpg. A name with no photo keeps its coloured initial.
 export const teamPhotoPath = n => `images/team/${n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.jpg`;
 
-export function Team({ team, photos = false }) {
+export function Team({ team, photos = false, lead = [] }) {
   let k = 0;
+  const face = (n, cls = "") => {
+    const src = photos ? imageUrl(teamPhotoPath(n)) : null;
+    return src
+      ? <img className={`mono face ${cls}`} src={src} alt={n} loading="lazy" decoding="async" width="96" height="96" />
+      : <span className={`mono ${cls}`} style={{ background: monoColors[k++ % 3] }}>{initial(n)}</span>;
+  };
+  // `lead` roles (e.g. Editor-in-Chief) are shown first, larger, above the rest of the team.
+  const heads = lead.filter(r => team[r]);
   return (
+    <>
+    {heads.length > 0 && (
+      <div className="team-lead">
+        {heads.map(role => team[role].map(n => (
+          <div key={role + n} className="team-lead-card">{face(n, "big")}<div><small>{role}</small><b>{n}</b></div></div>
+        )))}
+      </div>
+    )}
     <div className={photos ? "team team-photos" : "team"}>
-      {Object.entries(team).map(([role, names]) => (
+      {Object.entries(team).filter(([role]) => !heads.includes(role)).map(([role, names]) => (
         <div key={role}>
           <h3>{role}</h3>
           <ul>
-            {names.map(n => {
-              const src = photos ? imageUrl(teamPhotoPath(n)) : null;
-              return (
-                <li key={n}>{src
-                  ? <img className="mono face" src={src} alt={n} loading="lazy" decoding="async" width="64" height="64" />
-                  : <span className="mono" style={{ background: monoColors[k++ % 3] }}>{initial(n)}</span>}{n}</li>
-              );
-            })}
+            {names.map(n => <li key={n}>{face(n)}{n}</li>)}
           </ul>
         </div>
       ))}
     </div>
+    </>
   );
 }
 
@@ -88,6 +98,7 @@ export function Footer() {
         <div className="links">
           {SOCIAL.map(s => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
         </div>
+        <small className="site-credit">Website designed and built by Muhammad Hamdan and M. Suleman Khan</small>
       </div>
     </footer>
   );

@@ -15,3 +15,24 @@ export function imageUrl(path) {
 }
 
 export const mediaUrl = imageUrl;
+
+// Small previews (max 640px) of the same photos, in src/assets/thumbs/<same path>.jpg, used for gallery tiles so a page of
+// 30 photos loads ~4x less and tapping one opens instantly. Falls back to the full photo when there is no preview.
+const thumbs = {};
+for (const [key, url] of Object.entries(import.meta.glob("../assets/thumbs/**/*.jpg", { eager: true, query: "?url", import: "default" })))
+  thumbs[key.replace("../assets/thumbs/", "images/").replace(/\.jpg$/, "")] = url;
+
+export function thumbUrl(path) {
+  if (!path) return null;
+  const p = String(path).replace(/^\.?\//, "");
+  return thumbs[p.replace(/\.[a-z0-9]+$/i, "")] || imageUrl(p);
+}
+
+// Start downloading a full-size photo before it's needed (e.g. on hover/touch of a tile).
+const warmed = new Set();
+export function preloadImage(path) {
+  const url = imageUrl(path);
+  if (!url || warmed.has(url)) return;
+  warmed.add(url);
+  const im = new Image(); im.decoding = "async"; im.src = url;
+}

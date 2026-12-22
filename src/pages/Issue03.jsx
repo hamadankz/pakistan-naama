@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ISSUE_03 as C, ARTICLES_03 as ALL } from "../lib/articles.js";
-import { imageUrl } from "../lib/images.js";
+import { imageUrl, thumbUrl } from "../lib/images.js";
 import { readTime, today } from "../lib/text.js";
 import { usePage, useTheme } from "../lib/theme.js";
 import { SectionLink, useSections } from "../lib/sections.jsx";
@@ -14,8 +14,9 @@ import { ClueCrossword, DesiBingo, EmojiQuiz, SongList } from "../components/Win
 import "../styles/issue3.css";
 
 const BASE = "/issue-03";
+// Cards on the page use the small previews (fast); the reader and the photo viewer load the full photos.
 const Img = ({ src, alt = "", eager = false, className }) => {
-  const u = imageUrl(src);
+  const u = thumbUrl(src);
   return u ? <img src={u} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" className={className} /> : null;
 };
 
@@ -52,22 +53,31 @@ export default function Issue03() {
   const reading = articleId ? ALL.find(a => a.id === articleId) : null;
   useEffect(() => { if (articleId && !reading) navigate(BASE, { replace: true }); }, [articleId, reading, navigate]);
 
-  // No empty photo boxes: once the first screen has drawn, fetch every photo on the page and inside the articles
-  // in the background (a few at a time), so they are ready before the reader scrolls or opens a story.
+  // No empty photo boxes and no waiting: after the page has loaded, fetch the small previews for the rest of the page,
+  // then the full photos inside the articles, two at a time in the background. Any tap pauses this for a few seconds
+  // so whatever the reader just opened gets the whole connection.
   useEffect(() => {
-    let stop = false;
+    let stop = false, pausedUntil = 0, timer = 0;
+    const pause = () => { pausedUntil = Date.now() + 3000; };
     const start = () => {
       if (stop) return;
       document.querySelectorAll("body.w3 main img[loading='lazy']").forEach(i => { i.loading = "eager"; });
       const urls = [...new Set(ALL.flatMap(a => [a.image, ...(a.body || []).filter(p => p.startsWith("!img ")).map(p => p.slice(5).split("|")[0])]).map(imageUrl).filter(Boolean))];
-      const next = () => { if (stop || !urls.length) return; const im = new Image(); im.onload = im.onerror = next; im.src = urls.shift(); };
-      for (let k = 0; k < 4; k++) next();
+      const next = () => {
+        if (stop || !urls.length) return;
+        const wait = pausedUntil - Date.now();
+        if (wait > 0) { timer = setTimeout(next, wait); return; }
+        const im = new Image(); im.decoding = "async"; im.onload = im.onerror = next; im.src = urls.shift();
+      };
+      timer = setTimeout(() => { next(); next(); }, 1500);   // let the page's own previews go first
     };
-    const id = "requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 600);
-    return () => { stop = true; "cancelIdleCallback" in window ? cancelIdleCallback(id) : clearTimeout(id); };
+    const begin = () => { timer = setTimeout(() => ("requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 2000 }) : start()), 300); };
+    document.addEventListener("pointerdown", pause, true);
+    if (document.readyState === "complete") begin(); else window.addEventListener("load", begin, { once: true });
+    return () => { stop = true; clearTimeout(timer); document.removeEventListener("pointerdown", pause, true); window.removeEventListener("load", begin); };
   }, []);
 
-  const cover = C.cover, [apple, fest, four] = C.features, K = C.karachi, R = C.review, E = C.entertainment;
+  const cover = C.cover, [apple, fest, four] = C.features, K = C.karachi, R = C.review, E = C.entertainment, TV = C.screen;
   const S = C.sports, H = S.headlines;
   const [sport, setSport] = useState("All");
   const sportsList = ["All", ...new Set(H.sports)];
@@ -288,7 +298,17 @@ export default function Issue03() {
         {/* ---------- WINTER BREAK ---------- */}
         <section className="block w3-winter" id="winter">
           <div className="wrap">
-            <div className="w3-head"><span className="w3-num">07</span><h2>Winter Break</h2><p>By {E.by}, edited by {E.editor}: a playlist, a cartoon and three games.</p></div>
+            <div className="w3-head"><span className="w3-num">07</span><h2>Winter Break</h2><p>On screen: {TV.author} on the drama everyone is watching. Then a playlist, a cartoon and three games by {E.by}, edited by {E.editor}.</p></div>
+            <article className="w3-screen" {...card(TV)}>
+              <Img src={TV.image} alt={TV.imageCap} />
+              <div>
+                <span className="w3-chip">On Screen · {TV.show.title}</span>
+                <h3>{TV.title}</h3>
+                <p className="w3-dek">{lede(TV, 260)}</p>
+                <p className="w3-by">{by(TV)} · {readTime(TV)}</p>
+                <span className="w3-btn">Read the essay →</span>
+              </div>
+            </article>
             <div className="w3-fun">
               <div className="w3-fun-card songs-card"><SongList playlist={E.playlist} by={E.by} /></div>
               <figure className="w3-fun-card cartoon">
@@ -333,12 +353,12 @@ export default function Issue03() {
         {/* ---------- TEAM ---------- */}
         <section className="block wrap" id="team" style={{ borderBottom: 0 }}>
           <div className="w3-head"><span className="w3-num">09</span><h2>The Team</h2><p>The people behind the paper, and who did what in this issue.</p></div>
-          <Team team={C.team} photos />
+          <Team team={C.team} photos lead={["Editor-in-Chief", "Deputy Editor"]} />
           <div className="credits w3-credits">
             {Object.entries(C.credits).map(([role, names]) => (
               <div key={role}><h3>Issue 03 {role}</h3><ul>{names.map(n => <li key={n}>{n}</li>)}</ul></div>
             ))}
-            <div><h3>Photos from Wikimedia Commons</h3><ul>{C.webPhotos.map(p => <li key={p.src}>{p.for}: <a href={p.page} target="_blank" rel="noopener noreferrer">{p.author}</a>, {p.license}</li>)}</ul></div>
+            <div><h3>Photos from outside the team</h3><ul>{C.webPhotos.map(p => <li key={p.src}>{p.for}: <a href={p.page} target="_blank" rel="noopener noreferrer">{p.author}</a>, {p.license}</li>)}</ul></div>
           </div>
         </section>
       </main>

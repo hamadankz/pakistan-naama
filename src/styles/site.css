@@ -196,3 +196,18 @@ body.home .arch-list b { font-family: var(--f-head); font-size: 1.05rem; }
 body.home .arch-list em { font-size: .9rem; color: var(--muted); }
 body.home .arch-list a:hover b { color: var(--burgundy); }
 body.home .arch-list .i3 small { color: #c8305a; }
+
+/* Photo viewer: the small preview and the full photo sit in the same box, so the sharp one fades in over the preview. */
+.lightbox .lb-stage img.lb-img { grid-area: 1 / 1; width: 100%; height: calc(100vh - 150px); height: calc(100dvh - 150px); max-width: 100%; object-fit: contain; display: block; }
+.lightbox .lb-stage img.lb-full { opacity: 0; transition: opacity .15s ease-out; }
+.lightbox .lb-stage img.lb-full.on { opacity: 1; }
+
+/* Footer: one quiet line crediting the website team (all pages). */
+footer .site-credit { flex-basis: 100%; display: block; padding-top: 12px; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); font-size: 12.5px; opacity: .7; }
+
+/* Team: the Editor-in-Chief and Deputy Editor first, larger (pages that pass `lead`). */
+.team-lead { display: flex; flex-wrap: wrap; gap: 18px 40px; margin-bottom: 30px; padding-bottom: 26px; border-bottom: 1px solid var(--rule, rgba(0,0,0,.15)); }
+.team-lead-card { display: flex; align-items: center; gap: 16px; }
+.team-lead-card .mono.big { width: 88px; height: 88px; font-size: 2.4rem; flex: none; }
+.team-lead-card small { display: block; font-family: var(--f-label); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; opacity: .75; }
+.team-lead-card b { display: block; font-size: 1.5rem; line-height: 1.15; }

@@ -423,6 +423,33 @@ const ISSUE_03 = {
     ],
   },
 
+  // ---------- ON SCREEN (Entertainment) ----------
+  screen: {
+    id: "green-flag-trap",
+    section: "Entertainment",
+    author: "Natalia Anwar Malik",
+    image: "images/issue3/web/dar-e-nijaat.jpg",
+    imageCap: "Sheheryar Munawar as Abu Bakar. Image: ARY Digital",
+    title: "The Green Flag Trap",
+    dek: "",
+    show: { title: "Dar-e-Nijaat", channel: "ARY Digital", writer: "Umera Ahmed", airs: "Fridays and Saturdays" },
+    body: [
+      "Somewhere in Cambridge, Massachusetts, the empty chair in classrooms is one that barely anyone watching Dar-e-Nijaat is even somewhat concerned about.",
+      "That chair is Zaryab’s; it’s collecting dust after her return to Pakistan, and not too many people are worried about it. When she scores a seat at the Ivy League earlier on in the drama, she is all too ready to give it up because Zamil, the boy she has loved since childhood, did not receive a parallel academic destiny. His repayment: leaving her, and marrying someone else, all the while calling her out to be a woman of ‘lesser character’. In the minds of many, perhaps another show would have sent her straight back to the airport. This one, written by Umera Ahmed, follows a trajectory however that is all too familiar to the millions who tune in every Friday and Saturday night for this show that has taken the South Asian population by storm. She finds her way to Abu Bakar.",
+      "And here we have it: the ideal husband, a green flag amongst a sea of red, a man who is simultaneously idealized by women, and a model of aspiration for men. After all, who could object to Abu Bakar? He is a devout man, with endless patience and is entirely soft-spoken. He understands context clues, doesn’t need to be told things twice, and is both the model son and husband all at once. He has been named a green flag across generations, over borders, amongst everyone who has even seen just minute-long viral clips take over their Instagram algorithm. In a television culture where too often, passion is intertwined with aggression and violence, a husband who simply listens, feels more revolutionary than anything.",
+      "My argument stems from how this drama isn’t revolutionary at all, however. It is an old story, simply reimagined in a much better fashion than anyone had expected.",
+      "The blueprint of Pakistani serial plots has always depicted the story where a woman’s life is a problem and marriage is the answer. Usually, however, there is a cruel man at the centre of all this. In Dar-e-Nijaat, there are many references to such a man, in Zamil or Aman Gujjar, whose cruelty ranges from toxic masculinity to overt grooming. However, the problems aren’t simply exhibited, a cure in the form of Abu Bakar is also provided. There is a paradox to these characters which is hard to look past, and yet they exist parallel in terms of the plot, as men who either break, or mend, the respective woman in their life. Where then, do we expect Zaryab to find autonomy outside the bounds of her marriage?",
+      "This constant dichotomy has been given names by psychologists Peter Glick and Susan Fiske. Hostile sexism punishes women who step out of line, whereas benevolent sexism cherishes and protects the ones who stay inside it. It works so well because there is an immediate sense of polarity between Option A and B. After all, if the world is full of Zamils, then an Abu Bakar looks like freedom.",
+      "Perhaps the easiest example to call out is the sleeves. After marriage, Zaryab isn’t seen wearing her sleeveless clothes, and one viewer simply added a stamp of how this was clearly “patriarchy at its finest”. People who defended the drama held firm their opinion that Abu Bakar had never told her to. And yes, he had never. They are right, and it does matter. Feminism should never exist to make women victims of their own wardrobe, and autonomy should never solely be synonymous with choosing the option that is less socially accepted. Several women choose to dress modestly out of conviction, and that should be respected. However, a character’s choices are also a writer’s choices. Growth could have been witnessed in a myriad of ways, and yet the way Umera Ahmed chose to go about it was through a hemline rather than anything else.",
+      "Deniz Kandiyoti referred to this as the patriarchal bargain. She argued that women living under male authority are rarely passive. Instead, they strategize. They trade some freedoms for safety, status and affection, and the trade is often sensible. Zaryab’s bargain is a good one by local standards. She gets tenderness, a home and her dignity back. She will also probably, if the trailer indicates anything, get the option to go back to Harvard and complete her degree, but it is interesting to note who has even set these terms and conditions.",
+      "There is a complication, however, that crosses borders and is perhaps one of the most interesting things about the discourse this drama has created. Abu Bakar, in India, entirely changes meaning. Following the cancellation of private screenings in Bengaluru, there were claims that a romance with no Hindu characters was promoting “love jihad”. This is a conspiracy theory that casts Muslim men as predators, which is exactly why the figure of a gentle, practicing Muslim husband acted as a radical figure in these screenings.",
+      "The visible change in outlook towards Muslim men that has emerged from this show, especially in countries such as India, indicates why Abu Bakar hasn’t just perpetuated the green flag trap, in fact he has complicated the very notion of the trap itself.",
+      "Sheheryar Munawar, to his credit, did see the effects first. He has called his own character a people-pleaser with a savior complex, shaped by the way his mother raised him. It isn’t just telling, rather it is an indictment of how the arrangement has constantly cost Abu Bakar something too. A man brought up to rescue people never learns what to do with a woman who doesn’t need rescuing.",
+      "This isn’t at all an insult to the women who adore him, or to the men who want to emulate him. I consider myself to be a part of this bunch more than anything. In fact, it all acts as a kind of evidence, where the scandal is more so in how rare the audience finds it that a man is becoming a phenomenon for simply being kind to his wife. The critic Hafsah Sarfraz, writing in Dawn Images, wished instead for a heroine who “could be her own savior”. It is a modest request, yet perhaps one that even now isn’t tailored to the hearts and minds of our population.",
+      "The finale is due on New Year’s, where Zaryab will probably get on that plane. But we need to see whether Harvard comes back to her as an individual decision, or as a gift from her husband.",
+    ],
+  },
+
   // ---------- PHOTOS ----------
   photos: {
     title: "Photos of the Issue",
@@ -546,7 +573,7 @@ const ISSUE_03 = {
   credits: {
     Writing: [
       "Fatima Zahid: Run, Lahore, Run (cover story), Tap Karo, Bhai (Apple Pay) and Fest Season",
-      "Natalia Anwar Malik: the Sports section (Who Owns the Deer?, The First Name on the List, Bite-Size Headlines)",
+      "Natalia Anwar Malik: the Sports section (Who Owns the Deer?, The First Name on the List, Bite-Size Headlines) and The Green Flag Trap",
       "Amna Billoo: Four Months, Two Suitcases, One Missing Charger",
       "Mashal Irfan: the review of Yesteryear",
       "Subhan Ali: the column on foreign military aid",
@@ -585,7 +612,6 @@ const ISSUE_03 = {
   // Pieces that are part of Issue 03 but haven't been sent to the website team yet.
   // When one arrives, add it to the issue and remove it from this list.
   pending: [
-    { what: "The Green Flag Trap", who: "Natalia Anwar Malik (Entertainment section, still to be submitted)", where: "entertainment" },
     { what: "The Unwritten Dictionary: A Brief Glossary of Pakistani Common Sense", who: "Mashal Irfan (edited by Insiya Bakali; the PDF was shared in the group chat but not sent with the edition 3 files)", where: "entertainment" },
   ],
 
@@ -599,6 +625,7 @@ const ISSUE_03 = {
     { src: "images/issue3/web/ma-jinnah-road.jpg", for: "Karachi Roads (Bunder Road)", author: "Siddiqi", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:M._A._Jinnah_Road,_Karachi.jpg" },
     { src: "images/issue3/web/chamra-korangi-chowrangi.jpg", for: "Karachi Roads (Chamra Chowrangi)", author: "Sabakbar", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:KPT_Interchange_Chowrangi.jpg" },
     { src: "images/issue3/web/north-karachi-road.jpg", for: "Karachi Roads (Disco More)", author: "imzeeshankhan", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:North_Care_Hospital,_North_karachi_-_panoramio.jpg" },
+    { src: "images/issue3/web/dar-e-nijaat.jpg", for: "The Green Flag Trap", author: "ARY Digital", license: "promotional still, used for review", page: "https://www.youtube.com/watch?v=Jm4-a4KOZGk" },
     { src: "images/issue3/web/sourdough-boule.jpg", for: "Yesteryear review", author: "Alyinthearchives", license: "CC0", page: "https://commons.wikimedia.org/wiki/File:Homemade_Sourdough_Boule.jpg" },
   ],
 };
