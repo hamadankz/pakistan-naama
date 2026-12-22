@@ -62,7 +62,7 @@ export function Team({ team, photos = false, lead = [] }) {
   const face = (n, cls = "") => {
     const src = photos ? imageUrl(teamPhotoPath(n)) : null;
     return src
-      ? <img className={`mono face ${cls}`} src={src} alt={n} loading="lazy" decoding="async" width="96" height="96" />
+      ? <img className={`mono tface ${cls}`} src={src} alt={n} loading="lazy" decoding="async" width="96" height="96" />
       : <span className={`mono ${cls}`} style={{ background: monoColors[k++ % 3] }}>{initial(n)}</span>;
   };
   // `lead` roles (e.g. Editor-in-Chief) are shown first, larger, above the rest of the team.

@@ -121,7 +121,7 @@ export default function Home() {
           </button>
           <Link className="home-card team-card" to="/team">
             <span className="label">The people</span><b>Meet the team</b><span>The writers, reporters, editors, photographers and web team behind all three issues.</span>
-            <span className="faces" aria-hidden="true">{faces.map(u => <img key={u} src={u} alt="" loading="lazy" />)}</span>
+            <span className="faces" aria-hidden="true">{faces.map(u => <img key={u} src={u} alt="" decoding="async" />)}</span>
           </Link>
           <div className="home-card">
             <span className="label">Follow us</span><b>@the.pakistan.naama</b>

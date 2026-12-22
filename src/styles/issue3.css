@@ -410,7 +410,7 @@ body.w3 .progress { background: var(--pink); }
 /* team photos: a round face where src/assets/images/team/<name>.jpg exists */
 body.w3 .team-photos li { align-items: center; }
 body.w3 .team-photos .mono { width: 48px; height: 48px; }
-body.w3 .team-photos img.face { object-fit: cover; object-position: 50% 25%; padding: 0; border: 2px solid var(--paper, #fff); box-shadow: 0 0 0 1px rgba(0,0,0,.15); background: #ddd; }
+body.w3 .team-photos img.tface { object-fit: cover; object-position: 50% 25%; padding: 0; border: 2px solid var(--paper, #fff); box-shadow: 0 0 0 1px rgba(0,0,0,.15); background: #ddd; }
 
 /* Winter Break: "On Screen" essay card (The Green Flag Trap) */
 body.w3 .w3-screen { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: center; background: var(--paper); border-radius: 10px; padding: clamp(14px, 2.4vw, 24px); box-shadow: 0 10px 28px var(--shadow); margin-bottom: clamp(20px, 3.5vw, 34px); cursor: pointer; }
@@ -419,6 +419,6 @@ body.w3 .w3-screen > div { display: flex; flex-direction: column; gap: 12px; ali
 body.w3 .w3-screen h3 { font-family: var(--f-head); font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.1; margin: 0; }
 body.w3 .w3-screen:hover h3, body.w3 .w3-screen:focus-visible h3 { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 760px) { body.w3 .w3-screen { grid-template-columns: minmax(0, 1fr); } }
-body.w3 .team-lead-card img.face { object-fit: cover; object-position: 50% 30%; border: 3px solid var(--paper, #fff); box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 8px 20px var(--shadow, rgba(0,0,0,.15)); background: #ddd; }
+body.w3 .team-lead-card img.tface { object-fit: cover; object-position: 50% 30%; border: 3px solid var(--paper, #fff); box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 8px 20px var(--shadow, rgba(0,0,0,.15)); background: #ddd; }
 body.w3 .team-lead-card .mono.big { background: var(--ink2); font-family: var(--f-head); font-weight: 700; }
 body.w3 .team-lead-card b { font-family: var(--f-head); }
