@@ -422,3 +422,16 @@ body.w3 .w3-screen:hover h3, body.w3 .w3-screen:focus-visible h3 { text-decorati
 body.w3 .team-lead-card img.tface { object-fit: cover; object-position: 50% 30%; border: 3px solid var(--paper, #fff); box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 8px 20px var(--shadow, rgba(0,0,0,.15)); background: #ddd; }
 body.w3 .team-lead-card .mono.big { background: var(--ink2); font-family: var(--f-head); font-weight: 700; }
 body.w3 .team-lead-card b { font-family: var(--f-head); }
+
+/* Winter Break: The Unwritten Dictionary (glossary card) */
+body.w3 .w3-gloss { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(18px, 3vw, 36px); align-items: start; background: var(--paper); border-radius: 10px; padding: clamp(16px, 2.6vw, 28px); box-shadow: 0 10px 28px var(--shadow); margin-bottom: clamp(20px, 3.5vw, 34px); cursor: pointer; }
+body.w3 .w3-gloss-text { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; min-width: 0; }
+body.w3 .w3-gloss h3 { font-family: var(--f-head); font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.1; margin: 0; }
+body.w3 .w3-gloss-sub { margin: -4px 0 0; font-style: italic; opacity: .8; }
+body.w3 .w3-gloss:hover h3, body.w3 .w3-gloss:focus-visible h3 { text-decoration: underline; text-underline-offset: 4px; }
+body.w3 .w3-gloss-words { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+body.w3 .w3-gloss-words li { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border: 1px solid rgba(0,0,0,.12); border-radius: 8px; background: rgba(0,0,0,.025); min-width: 0; }
+body.w3 .w3-gloss-words b { font-family: var(--f-urdu); font-weight: 500; font-size: 1.05rem; line-height: 2; text-align: right; }
+body.w3 .w3-gloss-words span { font-family: var(--f-head); font-weight: 700; font-size: .95rem; line-height: 1.2; }
+body.w3 .w3-gloss-words small { font-size: .82rem; opacity: .75; line-height: 1.3; }
+@media (max-width: 760px) { body.w3 .w3-gloss { grid-template-columns: minmax(0, 1fr); } body.w3 .w3-gloss-words { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -84,6 +84,23 @@ const HEADLINES_03 = {
   dek: `${H3.items.length} headlines from the fortnight in sport.`,
   body: H3.items.map((h, i) => `- ${H3.sports[i]}: ${h}`),
 };
+/* The Unwritten Dictionary: each glossary entry becomes a heading plus its paragraphs. */
+const G3 = ISSUE_03.glossary;
+const GLOSSARY_03 = G3 && {
+  id: G3.id, section: G3.section, author: G3.author, editor: G3.editor, title: G3.title, dek: G3.dek,
+  body: [
+    ...G3.intro,
+    ...G3.entries.flatMap((e, i) => [
+      `## ${i + 1}. ${e.word} · ${e.urdu}`,
+      `${e.pos}. ${e.gloss}`,
+      e.def,
+      `Personal experience: ${e.exp}`,
+      ...e.notes.map(([k, v]) => `${k}: ${v}`),
+    ]),
+    ...G3.outro,
+    `~ Edited by ${G3.editor}.`,
+  ],
+};
 export const ARTICLES_03 = [
   ISSUE_03.cover,
   ...ISSUE_03.features,
@@ -93,6 +110,7 @@ export const ARTICLES_03 = [
   ISSUE_03.karachi,
   ISSUE_03.review,
   ISSUE_03.screen,
+  GLOSSARY_03,
 ].filter(a => a && a.id && Array.isArray(a.body) && a.body.length);
 
 // One list for searching across the whole site (Ask Naama's offline mode).

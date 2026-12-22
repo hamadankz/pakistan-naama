@@ -77,7 +77,7 @@ export default function Issue03() {
     return () => { stop = true; clearTimeout(timer); document.removeEventListener("pointerdown", pause, true); window.removeEventListener("load", begin); };
   }, []);
 
-  const cover = C.cover, [apple, fest, four] = C.features, K = C.karachi, R = C.review, E = C.entertainment, TV = C.screen;
+  const cover = C.cover, [apple, fest, four] = C.features, K = C.karachi, R = C.review, E = C.entertainment, TV = C.screen, GL = ALL.find(a => a.id === "unwritten-dictionary");
   const S = C.sports, H = S.headlines;
   const [sport, setSport] = useState("All");
   const sportsList = ["All", ...new Set(H.sports)];
@@ -298,7 +298,7 @@ export default function Issue03() {
         {/* ---------- WINTER BREAK ---------- */}
         <section className="block w3-winter" id="winter">
           <div className="wrap">
-            <div className="w3-head"><span className="w3-num">07</span><h2>Winter Break</h2><p>On screen: {TV.author} on the drama everyone is watching. Then a playlist, a cartoon and three games by {E.by}, edited by {E.editor}.</p></div>
+            <div className="w3-head"><span className="w3-num">07</span><h2>Winter Break</h2><p>On screen: {TV.author} on the drama everyone is watching. {C.glossary.author}’s dictionary of the phrases we grew up with. Then a playlist, a cartoon and three games by {E.by}, edited by {E.editor}.</p></div>
             <article className="w3-screen" {...card(TV)}>
               <Img src={TV.image} alt={TV.imageCap} />
               <div>
@@ -309,6 +309,23 @@ export default function Issue03() {
                 <span className="w3-btn">Read the essay →</span>
               </div>
             </article>
+            {GL && (
+              <article className="w3-gloss" {...card(GL)}>
+                <div className="w3-gloss-text">
+                  <span className="w3-chip">Glossary · {C.glossary.entries.length} entries</span>
+                  <h3>The Unwritten Dictionary</h3>
+                  <p className="w3-gloss-sub">A Brief Glossary of Pakistani Common Sense</p>
+                  <p className="w3-dek">{GL.dek}</p>
+                  <p className="w3-by">{by(GL)} · Edited by {GL.editor} · {readTime(GL)}</p>
+                  <span className="w3-btn">Open the dictionary →</span>
+                </div>
+                <ul className="w3-gloss-words" aria-label="Words in the glossary">
+                  {C.glossary.entries.map(e => (
+                    <li key={e.word}><b lang="ur" dir="rtl">{e.urdu}</b><span>{e.word}</span><small>{e.gloss}</small></li>
+                  ))}
+                </ul>
+              </article>
+            )}
             <div className="w3-fun">
               <div className="w3-fun-card songs-card"><SongList playlist={E.playlist} by={E.by} /></div>
               <figure className="w3-fun-card cartoon">

@@ -61,10 +61,10 @@ Other commands: `npm run build` makes the finished site in the `dist` folder · 
 
 Listed in the group chat on 21 December but not sent to the website team yet (`npm run check` lists them; they show as "Coming soon" cards on the Issue 03 page):
 
-1. **The Unwritten Dictionary: A Brief Glossary of Pakistani Common Sense** by Mashal Irfan (edited by Insiya Bakali)
-2. The writer's name for the column **Priority on Wheels** (it is shown without a byline for now)
+1. The writer's name for the column **Priority on Wheels** (it is shown without a byline for now)
 
 Natalia Anwar Malik's **The Green Flag Trap** arrived on 22 December and is in the Winter Break section (`screen` in `issue-03.js`).
+Mashal Irfan's **The Unwritten Dictionary** arrived on 23 December and is in the Winter Break section too (`glossary` in `issue-03.js`; each entry has its Urdu, part of speech, meaning, definition, personal experience and notes, and `lib/articles.js` turns them into the story page).
 
 Team photos for Issue 03 go in `src/assets/images/team/`, named after the person as written in `team` (lowercase, dashes): "Amna Billoo" → `amna-billoo.jpg`. A name with no photo shows its initial.
 Gallery tiles use small previews from `src/assets/thumbs/` (same path as the photo). After adding a new photo, a preview isn't required: the full photo is used until one is made.

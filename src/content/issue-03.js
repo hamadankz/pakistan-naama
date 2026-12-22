@@ -450,6 +450,70 @@ const ISSUE_03 = {
     ],
   },
 
+  // ---------- GLOSSARY (Winter Break) ----------
+  // Each entry becomes a heading and paragraphs on the story page (see lib/articles.js).
+  glossary: {
+    id: "unwritten-dictionary",
+    section: "Culture",
+    author: "Mashal Irfan",
+    editor: "Insiya Bakali",
+    title: "The Unwritten Dictionary: A Brief Glossary of Pakistani Common Sense",
+    dek: "Eleven everyday phrases that work less like sayings and more like rules for how to live.",
+    intro: [
+      "A distinct marker of Pakistani culture is the amount of distinct linguistic phrases embedded in everyday conversation. Their uniqueness stems from the fact that these phrases act not as expressions of feeling or metaphors (like in many other cultures), but instead as prescriptions on how to live. They often have a way of othering or judging groups or individuals, and their pervasiveness serves as a window into how our culture not only performs many kinds of exclusion, but has deeply integrated it into our language as well.",
+      "McLean and Syed identify invisibility as one of the defining characteristics of master narratives: the more pervasive a narrative becomes, the less likely we are to recognise it as a narrative at all. What follows is an unofficial dictionary of a few of the stories we have learned to conflate with common sense.",
+    ],
+    entries: [
+      { word: "Achay Gharanay Se", urdu: "اچھے گھرانے سے", pos: "Adjectival phrase", gloss: "From a good family.",
+        def: "A certificate of moral character issued on the basis of ancestry, socioeconomic standing, occupation and residential address. The expression reveals our tendency to conflate class privilege with moral virtue. Goodness becomes something one inherits rather than something one practises.",
+        exp: "As unprofessional as it may sound, some of the most irritating people I have ever encountered have been from upper-class families. Having attended two different “elite” private schools, I can safely say that good character is something that is built and not inherited. Kindness, compassion, empathy, manners, and consideration must be taught deliberately regardless of class, and it is exactly this assumption that social class excuses them from these that leads to a generation of people with a lack of basic manners growing up without changing.",
+        notes: [["Alternative reading", "A person's character is not determined by the circumstances of their birth."]] },
+      { word: "Adjust Kar Lo", urdu: "ایڈجسٹ کر لو", pos: "Imperative", gloss: "Learn to adjust.",
+        def: "An instruction issued when addressing an existing problem is considered more inconvenient than continuing to endure it. Often directed disproportionately towards women, the expression transforms compromise into an obligation. The responsibility for resolving an unequal situation is placed on the person experiencing the inequality rather than on those perpetuating it.",
+        exp: "Hearing stories about how women are always made to “adjust” to their husband’s home and circumstances after marriage. What about the men? Why don’t they have to adjust to anything? I wait for the day when I hear about a man “adjusting”, and I think this wait will be a long one.",
+        notes: [["See also", "Ghar Ki Izzat."]] },
+      { word: "Apne Mulk Ka Naam Roshan Karo", urdu: "اپنے ملک کا نام روشن کرو", pos: "Imperative", gloss: "Make your country proud.",
+        def: "The transformation of an individual's personal achievements into a collective national accomplishment. The successful Pakistani becomes evidence of the nation's potential, particularly when recognised by international institutions. Yet this raises questions about whose achievements qualify as national achievements, and whose everyday contributions remain invisible.",
+        exp: "Visiting the village that Malala is from and wondering what medieval century it’s stuck in. Logging onto TikTok and watching her accept yet another award for humanitarian effort. Where are the schools in Swat? Although her struggle is one that I think should be admired, there is a line to be drawn between what the “international community” thinks of as an accomplishment, and accomplishments that actually serve to uplift others or show alternatives to existing narratives. What about the teachers in government schools who educate the youth for decades on minimal salaries, or our farmers and fishermen who keep us alive on a daily basis?",
+        notes: [["Alternative reading", "Contributing to one's country need not involve extraordinary achievement or international recognition."]] },
+      { word: "Bahar Settle Hona", urdu: "باہر سیٹل ہونا", pos: "Verb phrase", gloss: "To settle abroad.",
+        def: "A geographical definition of personal and professional success. The aspiration to emigrate, often rooted in entirely legitimate economic and political concerns, can become a narrative in which leaving signifies ambition and staying signifies its absence. Success is imagined not merely as a destination, but as one situated beyond Pakistan's borders.",
+        exp: "Coming back to Pakistan after having lived abroad, and wondering if I’d be a millionaire if I got a dollar for every time someone asked me why. If going abroad is everyone’s happy ending, what does it mean if you decide to come back?",
+        notes: [["Usage note", "Not all departures constitute success, nor do all decisions to stay constitute failure."]] },
+      { word: "Ghar Ki Izzat", urdu: "گھر کی عزت", pos: "Noun", gloss: "The honor of the household.",
+        def: "A peculiar form of collective property whose preservation is frequently made the responsibility of its female members. When familial honour becomes dependent upon women's clothing, mobility, relationships and sexuality, individual choices are transformed into matters of collective surveillance. A woman's reputation becomes something that belongs not entirely to herself, but to everyone around her.",
+        exp: "Always hearing about it in reference to women - how they dress, where they go, what they do. Seeing a video about Qandeel Baloch’s story. Doesn’t honor also lie in the way that her brother and father conducted themselves? How can killing someone in cold blood be honorable in any way at all? Why does honor for men only extend towards how much they are able to control women, and not judged by their own behaviour?",
+        notes: [["Alternative reading", "Perhaps a family's honour should lie in how it treats its members rather than how successfully it controls them."]] },
+      { word: "Log Kya Kahenge?", urdu: "لوگ کیا کہیں گے؟", pos: "Interrogative", gloss: "What will people say?",
+        def: "A reference to an unspecified collective whose opinions possess considerable authority despite its members rarely being identified. Its effectiveness lies in its ambiguity. No particular person needs to enforce a social norm when individuals have already learned to anticipate collective disapproval. The imagined judgment of others often becomes a mechanism of self-regulation.",
+        exp: "Generally used in reference to choices of clothing, social circles, degrees, careers, and the like.",
+        notes: [["Usage note", "The people in question are frequently asking themselves the same question."]] },
+      { word: "Mard Ban", urdu: "مرد بن", pos: "Imperative", gloss: "Be a man.",
+        def: "An instruction to suppress emotional vulnerability in order to establish one's masculine credentials. Masculinity becomes a performance requiring constant reinforcement, rather than an identity capable of accommodating diverse emotional experiences. Boys are taught not merely what men should do, but what they should never allow themselves to feel.",
+        exp: "Watching in mild horror as I see the phrase being used for the first time by one of my neighbors on his four-year-old son. He was crying because he couldn’t play outside with his sisters.",
+        notes: [["Alternative reading", "Vulnerability is not the opposite of strength."]] },
+      { word: "Merit", urdu: "میرٹ", pos: "Noun", gloss: "Deserved achievement.",
+        def: "The belief that everyone runs the same race, irrespective of where they begin, and that the finishing order is exclusively a reflection of individual effort. In an unequal society, access to education, linguistic proficiency, financial security and social networks can conveniently disappear from the stories we tell about success. Structural advantages are recast as individual accomplishments, while structural disadvantages are recast as personal shortcomings.",
+        exp: "Realizing that the wall of people in my school who got into places like Harvard weren’t magically more gifted; they mostly just had the time and resources to not only invest into extensive private tutoring, but into college tuition as well. The only certifiable genius I’ve ever known went to UET Lahore for his undergrad. Everyone works hard, but it translates differently according to your circumstances.",
+        notes: [["Usage note", "Not an argument against hard work, but against the assumption that everyone encounters the same obstacles."]] },
+      { word: "Parhay Likhay Log", urdu: "پڑھے لکھے لوگ", pos: "Noun phrase", gloss: "Educated people.",
+        def: "A designation that frequently implies not only academic qualification but also superior manners, morality and social standing. The expression can reproduce a hierarchy in which institutional education is treated as the primary source of intelligence and civility. Knowledge acquired outside formal educational structures becomes less visible and less readily acknowledged.",
+        exp: "Being taught since childhood that all lines of work require intelligence, and seeing that most Pakistanis do not seem to agree. “Parhay likhay” is often used as shorthand for “not jahil”, which is simply not true. Wasn’t Zahir Jaffer supposedly educated?",
+        notes: [["Alternative reading", "Literacy, education, intelligence and empathy are not necessarily synonymous. Education and “goodness” are not mutually inclusive."], ["See also", "Achay Gharanay Se."]] },
+      { word: "Umar Nikal Rahi Hai", urdu: "عمر نکل رہی ہے", pos: "Declarative phrase", gloss: "Time is running out.",
+        def: "A reminder that adulthood operates according to a collectively determined schedule, particularly where marriage is concerned. The expression constructs life as a sequence of milestones that must be achieved within socially acceptable timeframes. Departing from this sequence invites scrutiny, regardless of whether the individual concerned actually desires the prescribed outcome.",
+        exp: "Wondering if everyone is supposed to magically find the person they’re meant to spend the rest of their life with between the exact ages of 24-30. Sounds a bit idealistic to me.",
+        notes: [["Alternative reading", "Life is not a standardised examination with a common deadline."]] },
+      { word: "Yeh Hamara Culture Nahin Hai", urdu: "یہ ہمارا کلچر نہیں ہے", pos: "Declarative phrase", gloss: "This is not our culture.",
+        def: "A linguistic mechanism through which particular behaviours, identities and ideas are rendered foreign to an imagined, unified Pakistani culture. The expression assumes that culture is a fixed inheritance rather than something continually negotiated, contested and reconstructed by the people who inhabit it. It allows selective interpretations of tradition to acquire the authority of historical permanence.",
+        exp: "Laughing as my grandmother says this upon viewing a Coca Cola advertisement while watching the news. Although the clothing and color scheme seem very typically Pakistani to me, apparently “dancing” is not a part of our culture.",
+        notes: [["Usage note", "What constitutes “our culture” often depends on who has been given the authority to define it."]] },
+    ],
+    outro: [
+      "These expressions are not inherently oppressive, nor does every person who uses them necessarily subscribe to the narratives they can reproduce. Their significance lies in their repetition: in the ways ordinary language can normalize particular hierarchies, expectations and understandings of the world until they become almost indistinguishable from common sense. The first step towards constructing new counter-narratives may not be discovering entirely new stories, but actually recognizing the stories that we have been telling all along.",
+    ],
+  },
+
   // ---------- PHOTOS ----------
   photos: {
     title: "Photos of the Issue",
@@ -575,7 +639,7 @@ const ISSUE_03 = {
       "Fatima Zahid: Run, Lahore, Run (cover story), Tap Karo, Bhai (Apple Pay) and Fest Season",
       "Natalia Anwar Malik: the Sports section (Who Owns the Deer?, The First Name on the List, Bite-Size Headlines) and The Green Flag Trap",
       "Amna Billoo: Four Months, Two Suitcases, One Missing Charger",
-      "Mashal Irfan: the review of Yesteryear",
+      "Mashal Irfan: the review of Yesteryear and The Unwritten Dictionary",
       "Subhan Ali: the column on foreign military aid",
       "Alesha Mushtaq: Karachi Roads and the Winter Break section (playlist, political cartoon, crossword, emoji quiz, Desi Bingo)",
     ],
@@ -584,7 +648,7 @@ const ISSUE_03 = {
     ],
     Editing: [
       "Amna Billoo: Run, Lahore, Run; Tap Karo, Bhai; Fest Season; Who Owns the Deer?; the military aid column",
-      "Insiya Bakali: the Yesteryear review, Karachi Roads and the Winter Break section",
+      "Insiya Bakali: the Yesteryear review, The Unwritten Dictionary, Karachi Roads and the Winter Break section",
     ],
     Photography: [
       "Mymnah Faraz: the running photos",
@@ -611,9 +675,7 @@ const ISSUE_03 = {
 
   // Pieces that are part of Issue 03 but haven't been sent to the website team yet.
   // When one arrives, add it to the issue and remove it from this list.
-  pending: [
-    { what: "The Unwritten Dictionary: A Brief Glossary of Pakistani Common Sense", who: "Mashal Irfan (edited by Insiya Bakali; the PDF was shared in the group chat but not sent with the edition 3 files)", where: "entertainment" },
-  ],
+  pending: [],
 
   // Photos found online (Wikimedia Commons) for pieces that came without a suitable photo.
   webPhotos: [
