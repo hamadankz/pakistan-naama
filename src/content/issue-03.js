@@ -604,7 +604,7 @@ const ISSUE_03 = {
     "Sub-Editors": ["Amna Billoo", "Insiya Bakali", "Hussain Mehdi"],
     Writers: ["Fatima Zahid", "Natalia Anwar Malik", "Amna Billoo", "Mashal Irfan", "Subhan Ali", "Alesha Mushtaq"],
     Reporters: ["Alizay Khanzada", "Minahil Khan", "Ashiq", "Fatima Javed"],
-    "Social Media": ["Yumna Junaid", "Khadija Sajid", "Zainab Tiwana"],
+    "Social Media": ["Yumna Junaid", "Khadija Sajid", "Zaynab Fateh"],
     "Photography & Media": ["Javeria Tariq", "Mymnah Faraz", "Jahangeer Khan"],
     Website: ["M. Suleman Khan", "Muhammad Hamdan"],
   },

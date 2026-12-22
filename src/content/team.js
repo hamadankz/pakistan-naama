@@ -30,7 +30,7 @@ export const TEAM = [
   { dept: "Social Media", people: [
     { name: "Yumna Junaid", role: "Social Media" },
     { name: "Khadija Sajid", role: "Social Media" },
-    { name: "Zainab Tiwana", role: "Social Media", as: ["Zaynab Tiwana"] },
+    { name: "Zaynab Fateh", role: "Social Media", as: ["Zainab Tiwana", "Zaynab Tiwana"] },
   ] },
   { dept: "Website", people: [
     { name: "Muhammad Hamdan", role: "Website" },
