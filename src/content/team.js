@@ -19,12 +19,18 @@ export const TEAM = [
   { dept: "Reporters", people: [
     { name: "Alizay Khanzada", role: "Reporter" },
     { name: "Minahil Khan", role: "Reporter" },
-    { name: "Ashiq", role: "Reporter" },
+    { name: "Ashiq Hussain", role: "Reporter", as: ["Ashiq"] },
     { name: "Fatima Javed", role: "Reporter" },
   ] },
   { dept: "Photography & Media", people: [
     { name: "Javeria Tariq", role: "Photography & Media", as: ["Javeria"] },
-    { name: "Mymnah Faraz", role: "Photography & Media", as: ["Mymnah"] },
+    // `work`: a contribution list the person sent themselves; shown instead of the lines read from the credits.
+    { name: "Mymnah Faraz", role: "Photography & Media", as: ["Mymnah"], work: [
+      { issue: "Issue 01", area: "Photography", text: "photographs of food and food places around campus" },
+      { issue: "Issue 02", area: "Photography", text: "photographs for the Kartarpur article" },
+      { issue: "Issue 03", area: "Photography", text: "photographs for the running article" },
+      { issue: "All issues", area: "Content collection", text: "collected photos across all three issues to go with the articles" },
+    ] },
     { name: "Jahangeer Khan", role: "Photography & Media" },
   ] },
   { dept: "Social Media", people: [
@@ -37,3 +43,15 @@ export const TEAM = [
     { name: "M. Suleman Khan", role: "Website", as: ["Suleman Khan"] },
   ] },
 ];
+
+// Shown under the Website team on the Team page, in their own words.
+export const WEBSITE_STORY = {
+  title: "How we made this website",
+  steps: [
+    "We made a simple website using HTML, CSS and a little JavaScript.",
+    "First, we planned the layout and decided what content each section would have.",
+    "Then we wrote the HTML to build the structure, including the headings, text, images and links.",
+    "After that, we used CSS for the colours, fonts and spacing, and JavaScript for small interactive features.",
+    "Finally, we tested the pages on a phone and a laptop, fixed the errors and published it online.",
+  ],
+};

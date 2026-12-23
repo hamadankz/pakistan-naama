@@ -5,7 +5,8 @@ import { imageUrl, thumbUrl } from "../lib/images.js";
 import { readTime, today } from "../lib/text.js";
 import { usePage, useTheme } from "../lib/theme.js";
 import { SectionLink, useSections } from "../lib/sections.jsx";
-import { Footer, Team } from "../components/common.jsx";
+import { Footer, teamPhotoPath } from "../components/common.jsx";
+import { TEAM } from "../content/team.js";
 import { Reader, SearchOverlay, useSearchShortcut } from "../components/Overlays.jsx";
 import { Book } from "../components/Book.jsx";
 import { Gallery, useLightbox } from "../components/Gallery.jsx";
@@ -30,9 +31,13 @@ const lede = (a, max = 210) => {
 };
 const by = a => (a.author ? `By ${a.author}` : "Writer to be confirmed");
 
+const TEAM_PEOPLE = TEAM.flatMap(d => d.people);
+const TEAM_COUNT = TEAM_PEOPLE.length;
+const TEAM_FACES = TEAM_PEOPLE.map(p => imageUrl(teamPhotoPath(p.name))).filter(Boolean).slice(0, 8);
+
 const NAV = [
   ["cover", "Cover"], ["contents", "Contents"], ["features", "Features"], ["opinion", "Opinion"], ["sports", "Sports"],
-  ["karachi", "Karachi"], ["books", "Books"], ["photos", "Photos"], ["winter", "Winter Break"], ["issue", "Read the Issue"], ["team", "Team"],
+  ["karachi", "Karachi"], ["books", "Books"], ["photos", "Photos"], ["winter", "Winter Break"], ["issue", "Read the Issue"], ["team", "Credits"],
 ];
 
 /* ISSUE 03 · WINTER EDITION · DECEMBER 2026 */
@@ -122,6 +127,7 @@ export default function Issue03() {
 
       <nav className="w3-nav" aria-label="Sections"><div className="wrap">
         {NAV.map(([id, label]) => <SectionLink key={id} base={BASE} id={id} active={active}>{label}</SectionLink>)}
+        <Link className="w3-nav-team" to="/team">The Team</Link>
         <Link className="w3-nav-issue first" to="/issue-02">Issue 02 →</Link>
         <Link className="w3-nav-issue" to="/issue-01">Issue 01 →</Link>
       </div></nav>
@@ -369,9 +375,12 @@ export default function Issue03() {
 
         {/* ---------- TEAM ---------- */}
         <section className="block wrap" id="team" style={{ borderBottom: 0 }}>
-          <div className="w3-head"><span className="w3-num">09</span><h2>The Team</h2><p>The people behind the paper, and who did what in this issue.</p></div>
-          <Team team={C.team} photos lead={["Editor-in-Chief", "Deputy Editor"]} />
-          <p style={{ margin: "26px 0 6px" }}><Link className="w3-btn" to="/team">Meet the whole team, with photos →</Link></p>
+          <div className="w3-head"><span className="w3-num">09</span><h2>Credits</h2><p>Who did what in this issue.</p></div>
+          <Link className="w3-teamlink" to="/team">
+            <span className="w3-teamlink-faces" aria-hidden="true">{TEAM_FACES.map(u => <img key={u} src={u} alt="" loading="lazy" decoding="async" />)}</span>
+            <span><b>Meet the team</b><small>All {TEAM_COUNT} of us, with photos and what each person did, on a page of its own.</small></span>
+            <span className="w3-btn">Open the team page →</span>
+          </Link>
           <div className="credits w3-credits">
             {Object.entries(C.credits).map(([role, names]) => (
               <div key={role}><h3>Issue 03 {role}</h3><ul>{names.map(n => <li key={n}>{n}</li>)}</ul></div>

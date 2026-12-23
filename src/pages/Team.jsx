@@ -5,7 +5,7 @@ import { initial, monoColors, today } from "../lib/text.js";
 import { usePage, useTheme } from "../lib/theme.js";
 import { Footer, teamPhotoPath } from "../components/common.jsx";
 import { openAskNaama } from "../components/FtHeader.jsx";
-import { TEAM } from "../content/team.js";
+import { TEAM, WEBSITE_STORY } from "../content/team.js";
 
 /* #/team: everyone behind the paper, with photos and what each person did in each issue (read from the issues' credits). */
 
@@ -81,7 +81,7 @@ export default function TeamPage() {
               <div>
                 <span className="label">{p.role}</span>
                 <h2>{p.name}</h2>
-                <Work items={workOf(p)} />
+                <Work items={p.work || workOf(p)} />
               </div>
             </article>
           ))}
@@ -100,11 +100,17 @@ export default function TeamPage() {
                     <div>
                       <h3>{p.name}</h3>
                       <span className="label">{p.role}</span>
-                      <Work items={workOf(p)} />
+                      <Work items={p.work || workOf(p)} />
                     </div>
                   </article>
                 ))}
               </div>
+              {d.dept === "Website" && (
+                <div className="tp-story">
+                  <h3>{WEBSITE_STORY.title}</h3>
+                  <ol>{WEBSITE_STORY.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+                </div>
+              )}
             </section>
           );
         })}
